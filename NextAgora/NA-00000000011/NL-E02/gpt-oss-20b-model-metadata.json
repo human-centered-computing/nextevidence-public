@@ -1,0 +1,38 @@
+{
+  "model": "gpt-oss:20b",
+  "details": {
+    "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+    "format": "gguf",
+    "family": "gpt-oss",
+    "families": [
+      "gpt-oss"
+    ],
+    "parameter_size": "20.9B",
+    "quantization_level": "MXFP4",
+    "runner": "llamacpp"
+  },
+  "version": {
+    "version": "0.40.25"
+  },
+  "parameters": "temperature                    1",
+  "tag_digest_and_size": [
+    {
+      "name": "gpt-oss:20b",
+      "size": 13793441566,
+      "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "details": {
+        "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+        "format": "gguf",
+        "family": "gpt-oss",
+        "families": [
+          "gpt-oss"
+        ],
+        "parameter_size": "20.9B",
+        "quantization_level": "MXFP4",
+        "context_length": 131072,
+        "embedding_length": 2880,
+        "runner": "llamacpp"
+      }
+    }
+  ]
+}
