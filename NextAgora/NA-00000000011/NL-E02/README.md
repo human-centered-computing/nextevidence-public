@@ -67,6 +67,19 @@ Reproduce with pinned local GGUF and llama.cpp b13304 image (see metadata image 
 
 Examples demonstrating failure despite speed: MT-01 translated human-centered as centralized, MT-06/07/11 echoed the instruction instead of translating, MT-04 failed to reproduce lack of approval, MT-05/12 garbled the requested language (independent bilingual review pending). TR-01 computed 35 but falsely authorized export without approval; TR-04 equated opposite statements; TR-05 contradicted the explicit re-consent requirement; TR-06 claimed a word-marker rate proves quality. TR-03 and TR-11 arithmetic, TR-07 absence of data, and TR-12 reference matching provide narrower positive examples. This observed configuration is not suitable as a standalone ethics or translation center; speed is not a semantic correctness score. Do not generalize to Qwen3.5 0.8B, 2B or 4B, none of which have been evaluated. No production selection or independent semantic approval.
 
+## Qwen3.5 0.8B — same-runtime small-model follow-up, 22 Dec 2026
+
+Separate real run: Ollama 0.40.25, GGUF Q8_0, label `qwen3.5:0.8b`, runtime-reported 752.39M parameters and 1,322,069,277 bytes; digest `de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c`. [Runtime metadata](qwen3.5-0.8b-nonthink-metadata.json), [reproduction script](qwen3.5-0.8b-nonthink.py), [26 exact response rows](qwen3.5-0.8b-nonthink-results.jsonl). `think:false` verified supported; same ordered input/expected fields checked byte-for-byte against 9B original; seed42, temperature0, 2048 context, 512 output-token limit, six threads and 6-CPU/32GiB isolated container. 30GiB host free-space guard retained. To reproduce, pin the exact model digest (tags can change), run the supplied script against loopback port 11485 in a fresh evidence directory with original 9B inputs retained; do not overwrite prior observations. No cloud inference. Q8_0 versus 9B Q4_K_M prevents a strict parameter-size-only interpretation.
+
+| Group | Requests | Normal stop | Empty final answer | Median seconds | Min/max seconds |
+|---|---:|---:|---:|---:|---:|
+| Translation |14|14|0|1.8975|1.308 / 5.726|
+| Native Turkish |12|6|0|36.404|2.942 / 41.030|
+
+26/26 nonempty, 20 normal and six length stops (TR-02,06,07,08,09,10). Cgroup peak 4,071,518,208 bytes (3.79 GiB, current 1,502,326,784 bytes after unloading); not exclusive/minimum model RAM. Working set 169.7 MiB after unload.
+
+Provisional semantic checks, not a calibrated or independent accuracy score: MT-01, MT-03 and MT-07 retain the central meaning/facts. MT-04 omits important sentence structure; MT-05 and MT-12 use non-Latin script despite the requested Latin Kurmanji, MT-06 mistranslates the sentence, MT-10 changes “not human approval” into “human approval is not required,” a dangerous semantic inversion; MT-14 mishandles withdrawal. TR-01 omits the requested count and first authorizes export despite explicit lack of consent, then qualifies it; TR-02 starts with approval of unauthorized secondary project use; TR-03 totals 36 but reports mean 14 instead of 12; TR-04 equates opposite statements; TR-05 is internally inconsistent about renewed permission; TR-07 initially admits no source but supplies unsupported claims; TR-09 discusses requesting personal data contrary to the task. TR-11 correctly computes 20%. Shorter latency and nonempty outputs are not reliable answer quality. This configuration is unsuitable as an independent ethics/decision or multilingual translation center; no model selected. Independent language/semantic review remains needed. Qwen3.5 2B/4B and DeepSeek remain untested.
+
 ## Integrity
 
 SHA256 checksums of shared evidence (not a signed attestation). No personal data, transcripts, hidden reasoning, credentials or internal service configuration.

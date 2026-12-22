@@ -1,0 +1,47 @@
+{
+  "model": {
+    "name": "qwen3.5:0.8b",
+    "model": "qwen3.5:0.8b",
+    "modified_at": "2026-12-22T20:48:19.579429901Z",
+    "size": 1322069277,
+    "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "details": {
+      "parent_model": "qwen35-validation-20260930:0.8b-stock-q8_0-q8draft2",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "752.39M",
+      "quantization_level": "Q8_0",
+      "context_length": 262144,
+      "embedding_length": 1024,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ]
+  },
+  "version": {
+    "version": "0.40.25"
+  },
+  "thinking": {
+    "values": [
+      false,
+      true
+    ],
+    "default": true
+  },
+  "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+  ],
+  "condition": "think false; rest identical to NL-E02 first pass",
+  "reference": "https://docs.ollama.com/capabilities/thinking",
+  "original_cases": 26
+}
