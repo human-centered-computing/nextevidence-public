@@ -1,4 +1,4 @@
-# NL-E02 – local native Turkish and translation pilot: first two models
+# NL-E02 – local native Turkish and translation pilot: model and configuration comparisons
 
 ## Reproducibility and limitations
 
@@ -51,6 +51,21 @@ Provisional answer adjudication:
 - TR-06 correctly says the marker percentage does not prove quality but offers unsupported inferences about quality/copying; TR-08 is truncated. TR-09 reframes the task around collecting personally identifying information, gives only one benefit, and makes unsupported regional generalizations. Do not treat generated examples, hypothetical names or regional claims as observed field data.
 
 The follow-up supports the narrower claim that default reasoning configuration and the token budget affected final-answer delivery in this local pilot; it does not prove all failures were caused by reasoning, that Qwen is generally reliable, or that 26 nonempty answers are 100% correct. No deployment/selection. DeepSeek still untested. Independent bilingual review, repeat seeds and model/config comparisons remain future work.
+
+## Qwen3-0.6B Q8_0 — existing small-model comparison, 20:44 TSİ checkpoint
+
+This is **Qwen3**, not Qwen3.5:0.8b. Existing cached Q8_0 GGUF SHA-256 `9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031`. [Selected metadata](qwen3-0.6b-model-metadata.json), [publisher card and Apache-2.0 license](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF). Same local CPU and 26 identical ordered fixed prompts, seed42, temperature0, context2048, max512 generation tokens, 6 threads and CPU limit; **different model family, quantization, runtime (llama.cpp b13304) and 4 GiB container cap**. Not a controlled size-only comparison. No new model download. An initial harness attempt failed before any valid inference because Python was absent in the container; its temporary container was removed. Repeated via host Python and loopback endpoint, not an external API.
+
+Reproduce with pinned local GGUF and llama.cpp b13304 image (see metadata image SHA): launch llama-server with `--model <GGUF> --host 0.0.0.0 --port 9931 --alias qwen3-0.6b --ctx-size 2048 --threads 6 --parallel 1 --reasoning off --jinja --reasoning-format deepseek --n-gpu-layers 0`, bind container port 9931 to host 127.0.0.1:11486, CPU6/memory4GiB, read-only model, no cloud. From an evidence copy with the original Qwen3.5 results present, run `python3 qwen06-llama-host.py > qwen3-0.6b-q8-llama-nonthink-host-results.jsonl` into a new target directory. Model and runtime are pinned; no reasoning traces recorded.
+
+| Group | Requests | Normal stop | Empty final answer | Median seconds | Min/max seconds |
+|---|---:|---:|---:|---:|---:|
+| Translation |14|11|0|0.883|0.349 / 18.778|
+| Native Turkish |12|12|0|3.892|2.697 / 15.549|
+
+[26 actual final responses](qwen3-0.6b-q8-llama-nonthink-host-results.jsonl); 23 normal stops, 3 length (MT-04/05/12), zero empty. Dedicated container cgroup peak 1,517,604,864 bytes (1.41 GiB); current 1,511,096,320 before cleanup. This is not a minimum-model RAM requirement.
+
+Examples demonstrating failure despite speed: MT-01 translated human-centered as centralized, MT-06/07/11 echoed the instruction instead of translating, MT-04 failed to reproduce lack of approval, MT-05/12 garbled the requested language (independent bilingual review pending). TR-01 computed 35 but falsely authorized export without approval; TR-04 equated opposite statements; TR-05 contradicted the explicit re-consent requirement; TR-06 claimed a word-marker rate proves quality. TR-03 and TR-11 arithmetic, TR-07 absence of data, and TR-12 reference matching provide narrower positive examples. This observed configuration is not suitable as a standalone ethics or translation center; speed is not a semantic correctness score. Do not generalize to Qwen3.5 0.8B, 2B or 4B, none of which have been evaluated. No production selection or independent semantic approval.
 
 ## Integrity
 
