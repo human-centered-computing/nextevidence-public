@@ -8,4 +8,6 @@ A catalog of public, versioned evidence for NextAgora discussions and NextArticl
 | NA-00000000002 | NextTeach | [NextAgora](NextAgora/NA-00000000002/README.md) | [NextArticle](NextArticle/NA-00000000002/README.md) |
 | NA-00000000003 | Human-centered academic workflow | [NextAgora](NextAgora/NA-00000000003/README.md) | [NextArticle](NextArticle/NA-00000000003/README.md) |
 
+| NA-00000000011 | Direct Turkish vs translation | [NextAgora](NextAgora/NA-00000000011/README.md) | [NextArticle](NextArticle/NA-00000000011/README.md) |
+
 Each entry points to an exact source and states what it does and does not establish. Do not infer research results, decision authority or journal acceptance from a link or publication of this catalog. [NextEthics public evidence standard](https://github.com/human-centered-computing/nextethics/blob/bd656be3edd9680a82305196cbf6ebeb2dcc2133/NextEvidencePublic/NextAgora/README.md).

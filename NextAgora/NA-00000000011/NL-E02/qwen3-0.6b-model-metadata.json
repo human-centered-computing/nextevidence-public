@@ -1,0 +1,17 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "filename": "Qwen3-0.6B-Q8_0.gguf",
+  "modelSha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "runtime": "llama.cpp b13304 (existing CPU image)",
+  "imageId": "sha256:bd9aa2483625d7ac98075cf533c3740c8a63246bda6d6510e922a4fbd7b4ad74",
+  "cpuLimit": 6,
+  "memoryLimitGiB": 4,
+  "ctx": 2048,
+  "threads": 6,
+  "temperature": 0,
+  "seed": 42,
+  "maxTokens": 512,
+  "reasoning": "off",
+  "sourceCard": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF",
+  "sourceLicense": "Apache-2.0 (publisher model card; cached weight bytes pinned locally)"
+}
